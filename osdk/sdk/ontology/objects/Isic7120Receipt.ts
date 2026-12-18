@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TestResult } from './TestResult.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic7120SchemeEntry } from './Isic7120SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CertificationIssuance {
+export namespace Isic7120Receipt {
   export type PropertyKeys =
-    | 'certificateNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRevoked'
-    | 'issuedAt'
-    | 'issuingAuthority'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'validityDays';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly auditEntries: AuditLedgerEntry.ObjectSet;
-    readonly testResult: $SingleLinkAccessor<TestResult>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic7120SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificateNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificateNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace CertificationIssuance {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,21 +70,39 @@ export namespace CertificationIssuance {
     /**
      *   property status: active
      *
-     *   display name: 'IsRevoked'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRevoked: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,41 +118,41 @@ export namespace CertificationIssuance {
     /**
      *   property status: active
      *
-     *   display name: 'ValidityDays'
+     *   display name: 'VerifiedAt'
      */
-    readonly validityDays: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CertificationIssuance, CertificationIssuance.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7120Receipt, Isic7120Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CertificationIssuance.Props = keyof CertificationIssuance.Props,
-  > = $Osdk.Instance<CertificationIssuance, OPTIONS, K>;
+    K extends keyof Isic7120Receipt.Props = keyof Isic7120Receipt.Props,
+  > = $Osdk.Instance<Isic7120Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CertificationIssuance.Props = keyof CertificationIssuance.Props,
+    K extends keyof Isic7120Receipt.Props = keyof Isic7120Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CertificationIssuance extends $ObjectTypeDefinition {
+export interface Isic7120Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CertificationIssuance';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic7120Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CertificationIssuance.ObjectSet;
-    props: CertificationIssuance.Props;
-    linksType: CertificationIssuance.Links;
-    strictProps: CertificationIssuance.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CertificationIssuance';
-    description: 'Final certification document issued upon completion of a testing engagement.';
-    displayName: 'Certification Issuance';
+    objectSet: Isic7120Receipt.ObjectSet;
+    props: Isic7120Receipt.Props;
+    linksType: Isic7120Receipt.Links;
+    strictProps: Isic7120Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic7120Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-7120.';
+    displayName: 'ISIC-7120 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface CertificationIssuance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      testResult: $ObjectMetadata.Link<TestResult, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic7120SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificateNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      certificateNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface CertificationIssuance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,21 +205,39 @@ export interface CertificationIssuance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRevoked'
+       *   display name: 'OntologyVerificationState'
        */
-      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'ReceiptId'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'RepositoryAnchorId'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,25 +253,25 @@ export interface CertificationIssuance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValidityDays'
+       *   display name: 'VerifiedAt'
        */
-      validityDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CertificationIssuance';
+    rid: 'ri.Isic7120Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CertificationIssuance = {
+export const Isic7120Receipt = {
   type: 'object',
-  apiName: 'CertificationIssuance',
+  apiName: 'Isic7120Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CertificationIssuance',
+    rid: 'ri.Isic7120Receipt',
   },
-} satisfies CertificationIssuance & { internalDoNotUseMetadata: { rid: string } } as CertificationIssuance;
+} satisfies Isic7120Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic7120Receipt;
